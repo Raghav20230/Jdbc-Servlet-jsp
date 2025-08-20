@@ -75,3 +75,14 @@ public class Register extends HttpServlet {
         }
     }
 }
+/*
+ * Shortcut to Remember: “Get → Connect → Insert → Respond”
+ * 
+ * Get data from request
+ * 
+ * Connect to DB
+ * 
+ * Insert into table
+ * 
+ * Respond with success/failure
+ */
