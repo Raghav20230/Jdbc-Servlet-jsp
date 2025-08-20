@@ -20,7 +20,10 @@ public class Register extends HttpServlet {
             throws ServletException, IOException {
         
         PrintWriter out = resp.getWriter();
-
+		/*
+		 * Get Data  from Form
+		 * Take input from JSP form (username, email, password, gender, city).
+		 */
         String myname = req.getParameter("username");
         String myemail = req.getParameter("email1");
         String mypassword = req.getParameter("pass1");
@@ -28,11 +31,17 @@ public class Register extends HttpServlet {
         String mycity = req.getParameter("city1");
 
         try {
+			/*
+			 * Connect to Database
+			 * Load MySQL driver + make connection to yt_demo database.
+			 */
             Class.forName("com.mysql.cj.jdbc.Driver");
             Connection con = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/yt_demo", "root", "root"
             );
-
+			/* Insert Data 
+			 * Prepare SQL statement → set values → execute query.
+			 * */
             PreparedStatement ps = con.prepareStatement(
                 "INSERT INTO register(name, email, password, gender, city) VALUES (?, ?, ?, ?, ?)"
             );
@@ -45,7 +54,9 @@ public class Register extends HttpServlet {
             int count = ps.executeUpdate();
 
             resp.setContentType("text/html");
-
+			/* Show Result to User 
+			 * If query success → show success message, else show error → then go back to register.jsp.
+			 * */
             if (count > 0) {
                 out.print("<h3 style='color:green;'> USER REGISTERED SUCCESSFULLY </h3>");
             } else {
